@@ -14,24 +14,24 @@
 
     ssh hab@hab4metsrv ". ~/.bash_login && ~/HabitatPkgInstallerScripts/HabitatPackageRunner.sh ${VIRTUAL_HOST_DOMAIN_NAME} ${YOUR_ORG} ${YOUR_PKG} ${semver} ${timestamp}";
 
-declare INCRON_TRIGGER="/etc/incron.d/fixNginxVar";
-declare NGINX_DIR="/hab/svc/nginx";
-declare NGINX_VAR_DIR="${NGINX_DIR}/var/";
-declare NGINX_OWNERSHIP_FIXER="${NGINX_DIR}/hooks/postStartExec.sh";
-#
-sudo tee ${NGINX_OWNERSHIP_FIXER} <<EOHOOK >/dev/null
-#!/usr/bin/env bash
-logger  "¬¬¬¬¬¬¬¬   ${INCRON_TRIGGER} ¬¬¬¬¬¬¬¬¬¬";
-if [[ "$(stat -c '%U'  ${NGINX_VAR_DIR})" = "hab" ]]; then exit 0; fi;
-logger  "++++    chown hab:hab ${NGINX_VAR_DIR} ++++++";
-sleep 5;
-chown hab:hab ${NGINX_VAR_DIR};
-EOHOOK
-sudo chown root:hab ${NGINX_OWNERSHIP_FIXER};
-sudo chmod 660      ${NGINX_OWNERSHIP_FIXER};
+    declare INCRON_TRIGGER="/etc/incron.d/fixNginxVar";
+    declare NGINX_DIR="/hab/svc/nginx";
+    declare NGINX_VAR_DIR="${NGINX_DIR}/var/";
+    declare NGINX_OWNERSHIP_FIXER="${NGINX_DIR}/hooks/postStartExec.sh";
+    #
+    sudo tee ${NGINX_OWNERSHIP_FIXER} <<EOHOOK >/dev/null
+    #!/usr/bin/env bash
+    logger  "¬¬¬¬¬¬¬¬   ${INCRON_TRIGGER} ¬¬¬¬¬¬¬¬¬¬";
+    if [[ "$(stat -c '%U'  ${NGINX_VAR_DIR})" = "hab" ]]; then exit 0; fi;
+    logger  "++++    chown hab:hab ${NGINX_VAR_DIR} ++++++";
+    sleep 5;
+    chown hab:hab ${NGINX_VAR_DIR};
+    EOHOOK
+    sudo chown root:hab ${NGINX_OWNERSHIP_FIXER};
+    sudo chmod 660      ${NGINX_OWNERSHIP_FIXER};
 
-sudo tee ${INCRON_TRIGGER} <<EOID >/dev/null
-${NGINX_VAR_DIR}  IN_ATTRIB  ${NGINX_OWNERSHIP_FIXER}
-EOID
-sudo chown root:incron ${INCRON_TRIGGER};
-sudo chmod 600 ${INCRON_TRIGGER};
+    sudo tee ${INCRON_TRIGGER} <<EOID >/dev/null
+    ${NGINX_VAR_DIR}  IN_ATTRIB  ${NGINX_OWNERSHIP_FIXER}
+    EOID
+    sudo chown root:incron ${INCRON_TRIGGER};
+    sudo chmod 600 ${INCRON_TRIGGER};
