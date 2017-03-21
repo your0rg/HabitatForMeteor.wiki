@@ -14,6 +14,8 @@
 
     ssh hab@hab4metsrv ". ~/.bash_login && ~/HabitatPkgInstallerScripts/HabitatPackageRunner.sh ${VIRTUAL_HOST_DOMAIN_NAME} ${YOUR_ORG} ${YOUR_PKG} ${semver} ${timestamp}";
 
+## Workaround for bad NGINx library
+
     declare INCRON_TRIGGER="/etc/incron.d/fixNginxVar";
     declare NGINX_DIR="/hab/svc/nginx";
     declare NGINX_VAR_DIR="${NGINX_DIR}/var/";
